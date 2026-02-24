@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "name": "5-Bus Regional Grid",
+    "description": "Sample regional power grid for simulation",
+    "voltage_base_kv": 230,
+    "power_base_mva": 100
+  },
+  "buses": [
+    {"id": "B1", "name": "North Hub", "type": "slack", "zone": "north"},
+    {"id": "B2", "name": "South Hub", "type": "pv", "zone": "south"},
+    {"id": "B3", "name": "East Industrial", "type": "pq", "zone": "east"},
+    {"id": "B4", "name": "West Residential", "type": "pq", "zone": "west"},
+    {"id": "B5", "name": "Central", "type": "pv", "zone": "central"}
+  ],
+  "lines": [
+    {"id": "L1", "from": "B1", "to": "B2", "x_pu": 0.06, "r_pu": 0.02, "rating_mw": 300, "length_km": 80},
+    {"id": "L2", "from": "B1", "to": "B3", "x_pu": 0.08, "r_pu": 0.03, "rating_mw": 250, "length_km": 120},
+    {"id": "L3", "from": "B2", "to": "B4", "x_pu": 0.06, "r_pu": 0.02, "rating_mw": 200, "length_km": 90},
+    {"id": "L4", "from": "B2", "to": "B5", "x_pu": 0.04, "r_pu": 0.01, "rating_mw": 350, "length_km": 60},
+    {"id": "L5", "from": "B3", "to": "B5", "x_pu": 0.05, "r_pu": 0.02, "rating_mw": 200, "length_km": 100},
+    {"id": "L6", "from": "B4", "to": "B5", "x_pu": 0.07, "r_pu": 0.03, "rating_mw": 180, "length_km": 70},
+    {"id": "L7", "from": "B1", "to": "B5", "x_pu": 0.05, "r_pu": 0.02, "rating_mw": 300, "length_km": 55}
+  ],
+  "generators": [
+    {"id": "GAS1", "type": "natural_gas", "bus": "B1", "name": "North CCGT", "capacity_mw": 400, "plant_type": "ccgt"},
+    {"id": "GAS2", "type": "natural_gas", "bus": "B2", "name": "South Peaker", "capacity_mw": 150, "plant_type": "peaker"},
+    {"id": "SOL1", "type": "solar", "bus": "B3", "name": "East Solar Farm", "capacity_mw": 200, "tracking": true},
+    {"id": "WND1", "type": "wind", "bus": "B4", "name": "West Wind Park", "capacity_mw": 180, "hub_height_m": 100},
+    {"id": "HYD1", "type": "hydro", "bus": "B5", "name": "Central Hydro Dam", "capacity_mw": 250, "reservoir_gwh": 800}
+  ],
+  "storage": [
+    {"id": "BAT1", "type": "battery", "bus": "B5", "name": "Central Battery", "capacity_mwh": 400, "max_charge_mw": 100}
+  ],
+  "consumers": [
+    {"id": "C1", "bus": "B1", "name": "North City", "peak_mw": 280, "category": "residential"},
+    {"id": "C2", "bus": "B2", "name": "South Town", "peak_mw": 150, "category": "residential"},
+    {"id": "C3", "bus": "B3", "name": "East Factory Complex", "peak_mw": 200, "category": "industrial"},
+    {"id": "C4", "bus": "B4", "name": "West Suburb", "peak_mw": 120, "category": "residential"},
+    {"id": "C5", "bus": "B5", "name": "Central Business District", "peak_mw": 180, "category": "commercial"}
+  ]
+}
